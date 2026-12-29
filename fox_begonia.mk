@@ -9,7 +9,9 @@ OF_DONT_PATCH_ENCRYPTED_DEVICE := 1
 OF_NO_MIUI_PATCH_WARNING := 1
 OF_NO_TREBLE_COMPATIBILITY_CHECK := 1
 OF_UNBIND_SDCARD_F2FS := 1
-OF_PATCH_AVB20 := 1
+# Never patch the installed ROM. OrangeFox's own patcher rewrites the vendor fstab,
+# boot, dtbo and vbmeta flags, after which Android no longer boots on this device.
+FOX_VANILLA_BUILD := 1
 # Begonia ROMs often leave metadata unmounted until vold is ready.
 OF_FBE_METADATA_MOUNT_IGNORE := 1
 # TW_PREPARE_DATA_MEDIA_EARLY is already enabled in BoardConfig.mk.
