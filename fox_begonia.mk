@@ -52,3 +52,8 @@ OF_SPLASH_MAX_SIZE := 130
 # Use magiskboot for boot/recovery patching.
 OF_USE_MAGISKBOOT := 1
 OF_USE_MAGISKBOOT_FOR_ALL_PATCHES := 1
+
+# vendorsetup.sh adds the POX interface. Stop here if it could not, instead of building a half-changed one.
+ifeq ($(wildcard bootable/recovery/gui/theme/portrait_hdpi/images/Default/Other/pox_glow.png),)
+$(error The POX theme is missing. Source build/envsetup.sh again and read its output)
+endif
